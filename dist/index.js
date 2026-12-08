@@ -19965,8 +19965,9 @@ var require_ignore = __commonJS({
         return literal.ignored || literal.unignored ? literal : dir;
       }
       _t(path, cache) {
-        if (path in cache) {
-          return cache[path];
+        const cached = cache[path];
+        if (cached) {
+          return cached;
         }
         const parentPath = parentOf(path);
         const parent = parentPath ? this._t(parentPath, cache) : UNDEFINED;
